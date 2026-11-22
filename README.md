@@ -10,7 +10,7 @@ It replaces GNOME with **Niri** (Wayland tiling window compositor) +
 **Noctalia** (shell) + `greetd`/`tuigreet` (login), while keeping Bazzite's
 gaming stack: Steam, gamescope, gamemode, MangoHud. Lutris and Waydroid are
 removed — I don't use them. Nix is installed for
-[Home Manager](https://github.com/tbuildr/tnxhm), which manages my user-level
+[Home Manager](https://github.com/tbuildr/nixhm), which manages my user-level
 dotfiles and packages separately from this image. I prefer this declarative
 approach than using brew. I keep flatpak use to a minimum. You will also get
 Brave Browser, Chromium, Yubikey Manager, Mullvad-VPN that are intentionally
@@ -164,7 +164,7 @@ entirely. To customize your own setup, copy it as your starting point:
     mkdir -p ~/.config/niri
     cp /etc/niri/config.kdl ~/.config/niri/config.kdl
 
-(I manage mine via [Home Manager](https://github.com/tbuildr/tnxhm) instead.)
+(I manage mine via [Home Manager](https://github.com/tbuildr/nixhm) instead.)
 
 ## Layered packages
 
