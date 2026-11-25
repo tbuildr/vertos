@@ -81,6 +81,7 @@ dnf5 remove -y --no-autoremove "${REMOVE_PKGS[@]}"
 INSTALL_PKGS=(
   alacritty
   brave-browser
+  brave-origin
   clamav
   clamav-freshclam
   fuzzel
