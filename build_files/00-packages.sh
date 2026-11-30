@@ -114,6 +114,16 @@ fi
 
 dnf5 install -y "${INSTALL_PKGS[@]}"
 
+# Podman ahead of the Bazzite base: 6.2.0 cannot start --read-only containers
+# with mounted secrets under crun 1.31 (podman #30301, fixed in 6.2.1).
+# Remove this block once the base ships 6.2.1 or later; the check stays useful.
+dnf5 upgrade -y --refresh podman
+podman_ver=$(rpm -q --qf '%{VERSION}' podman)
+if [ "$(printf '%s\n' 6.2.1 "${podman_ver}" | sort -V | head -n1)" != 6.2.1 ]; then
+  echo "ERROR: podman ${podman_ver} is older than 6.2.1 (read-only containers with secrets fail)" >&2
+  exit 1
+fi
+
 # Clean dnf5 cache — needed since we no longer use --mount=type=cache
 # (rootless buildah cache mounts currently broken on GH Actions runners)
 dnf5 clean all
