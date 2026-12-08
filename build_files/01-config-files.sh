@@ -32,6 +32,8 @@ install -m 0644 /tmp/vertos-config/systemd/nix.mount \
   /usr/lib/systemd/system/nix.mount
 install -m 0644 /tmp/vertos-assets/vertos-fastfetch.png \
   /usr/share/fastfetch/os-logo.png
+install -m 0644 /tmp/vertos-assets/vertos-fastfetch.txt \
+  /usr/share/fastfetch/os-logo.txt
 install -m 0644 /tmp/vertos-assets/vertos-plymouth.png \
   /usr/share/plymouth/themes/spinner/watermark.png
 # Firewall zone + LLMNR/mDNS off — in /usr/lib so /etc stays free for local overrides
